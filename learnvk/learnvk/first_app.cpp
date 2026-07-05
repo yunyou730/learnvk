@@ -119,6 +119,7 @@ void FirstApp::run()
         glfwPollEvents();
         drawFrame();
     }
+    vkDeviceWaitIdle(_device.device());
 }
 
 }
