@@ -38,10 +38,6 @@ private:
     std::unique_ptr<LvePipeline> _pipeline;
     VkPipelineLayout _pipelineLayout;
     std::vector<VkCommandBuffer> _commandBuffers;
-//    LvePipeline _pipeline {_device,
-//        "simple_vert.vert.spv",
-//        "simple_frag.frag.spv",
-//        LvePipeline::defaultPipelineConfigInfo(WIDTH,HEIGHT)};
 };
 }
 

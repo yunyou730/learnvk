@@ -25,6 +25,14 @@ LvePipeline::~LvePipeline()
     vkDestroyPipeline(_device.device(), _graphicsPipeline, nullptr);
 }
 
+void LvePipeline::bind(VkCommandBuffer commandBuffer)
+{
+    if(_graphicsPipeline != nullptr)
+    {
+        vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _graphicsPipeline);
+    }
+}
+
 void LvePipeline::createGraphicsPipeline(const std::string& vertPath,
                                          const std::string& fragPath,
                                          const PipelineConfigInfo& configInfo)
@@ -90,11 +98,8 @@ void LvePipeline::createGraphicsPipeline(const std::string& vertPath,
     pipelineInfo.pMultisampleState = &configInfo.multiSampleInfo;
     pipelineInfo.pColorBlendState = &configInfo.colorBlendInfo;
     pipelineInfo.pDepthStencilState = &configInfo.depthStencilInfo;
-    // @miao @todo
     pipelineInfo.pDynamicState = nullptr;
     
-    
-    // @todo
     pipelineInfo.layout = configInfo.pipelineLayout;
     pipelineInfo.renderPass = configInfo.renderPass;
     pipelineInfo.subpass = configInfo.subpass;
