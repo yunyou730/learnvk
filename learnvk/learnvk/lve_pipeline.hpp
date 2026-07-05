@@ -6,8 +6,37 @@
 namespace lve
 {
 
-struct PipelineConfigInfo {};
-
+struct PipelineConfigInfo {
+    /*
+     View port & scissor
+     */
+    VkViewport viewport;
+    VkRect2D scissor;
+//    VkPipelineViewportStateCreateInfo viewportInfo;
+    
+    // Primitive Assembly
+    VkPipelineInputAssemblyStateCreateInfo inputAssemblyInfo;
+    
+    // Rasterization
+    VkPipelineRasterizationStateCreateInfo rasterizationInfo;
+    
+    // Multi Sample
+    VkPipelineMultisampleStateCreateInfo multiSampleInfo;
+    
+    // Color attachment
+    VkPipelineColorBlendAttachmentState colorBlendAttachment;
+    
+    // Blend
+    VkPipelineColorBlendStateCreateInfo colorBlendInfo;
+    
+    // Depth Stencil
+    VkPipelineDepthStencilStateCreateInfo depthStencilInfo;
+    
+    // layout, render pass
+    VkPipelineLayout pipelineLayout = nullptr;
+    VkRenderPass renderPass = nullptr;
+    uint32_t subpass = 0;
+};
 
 class LvePipeline
 {

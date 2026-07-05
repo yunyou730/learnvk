@@ -19,6 +19,7 @@ public:
     LveWindow& operator=(const LveWindow&) = delete;
     
     bool shouldClose();
+    VkExtent2D getExtent() { return {static_cast<uint32_t>(_width),static_cast<uint32_t>(_height)};}
     void createWindowSurface(VkInstance instance, VkSurfaceKHR* surface);
     
 private:
