@@ -1,4 +1,4 @@
-#include "lve_window.h"
+#include "lve_window.hpp"
 
 namespace lve
 {
@@ -28,4 +28,13 @@ void LveWindow::initWindow()
 bool LveWindow::shouldClose() {
     return glfwWindowShouldClose(_window);
 }
+
+void LveWindow::createWindowSurface(VkInstance instance, VkSurfaceKHR* surface)
+{
+    if(glfwCreateWindowSurface(instance,_window, nullptr, surface) != VK_SUCCESS)
+    {
+        throw std::runtime_error("failed to create window surface!");
+    }
+}
+
 }
