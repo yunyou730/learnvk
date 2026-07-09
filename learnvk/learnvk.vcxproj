@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.10</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{12345678-1234-1234-1234-123456789ABC}</ProjectGuid>
+    <RootNamespace>learnvk</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <!-- 让 F5 调试时的工作目录 = 输出目录,这样代码里 "simple_vert.vert.spv" 这种相对路径能找到文件 -->
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+
+  <!-- 第三方库路径集中放在 learnvk.props 里,改路径只改那个文件 -->
+  <Import Project="learnvk.props" />
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(VulkanInclude);$(GlfwInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(VulkanLib);$(GlfwLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>vulkan-1.lib;glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <!-- 兜底:构建后显式拷 .spv 和 glfw3.dll 到 $(OutDir) (也就是 x64/Debug/ 或 x64/Release/,
+         这个目录已经被 .gitignore 忽略了,不会污染源码仓库) -->
+    <PostBuildEvent>
+      <Command>
+        if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+        xcopy /Y /I "$(ProjectDir)shaders\*.spv" "$(OutDir)shaders\"
+        if exist "$(GlfwPath)\lib-vc2022\glfw3.dll" xcopy /Y /I "$(GlfwPath)\lib-vc2022\glfw3.dll" "$(OutDir)"
+      </Command>
+      <Message>Copying shaders and glfw3.dll to $(OutDir)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(VulkanInclude);$(GlfwInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(VulkanLib);$(GlfwLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>vulkan-1.lib;glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <!-- 兜底:构建后显式拷 .spv 和 glfw3.dll 到 $(OutDir) (也就是 x64/Debug/ 或 x64/Release/,
+         这个目录已经被 .gitignore 忽略了,不会污染源码仓库) -->
+    <PostBuildEvent>
+      <Command>
+        if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+        xcopy /Y /I "$(ProjectDir)shaders\*.spv" "$(OutDir)shaders\"
+        if exist "$(GlfwPath)\lib-vc2022\glfw3.dll" xcopy /Y /I "$(GlfwPath)\lib-vc2022\glfw3.dll" "$(OutDir)"
+      </Command>
+      <Message>Copying shaders and glfw3.dll to $(OutDir)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <!-- Compile sources -->
+  <ItemGroup>
+    <ClCompile Include="learnvk\main.cpp" />
+    <ClCompile Include="learnvk\first_app.cpp" />
+    <ClCompile Include="learnvk\lve_device.cpp" />
+    <ClCompile Include="learnvk\lve_pipeline.cpp" />
+    <ClCompile Include="learnvk\lve_swap_chain.cpp" />
+    <ClCompile Include="learnvk\lve_window.cpp" />
+  </ItemGroup>
+
+  <!-- Headers -->
+  <ItemGroup>
+    <ClInclude Include="learnvk\first_app.h" />
+    <ClInclude Include="learnvk\lve_device.hpp" />
+    <ClInclude Include="learnvk\lve_pipeline.hpp" />
+    <ClInclude Include="learnvk\lve_swap_chain.hpp" />
+    <ClInclude Include="learnvk\lve_window.hpp" />
+  </ItemGroup>
+
+  <!-- Copy compiled shaders to output directory so the program can load them at runtime -->
+  <ItemGroup>
+    <None Include="shaders\simple_vert.vert.spv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="shaders\simple_frag.frag.spv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="shaders\simple_vert.vert" />
+    <None Include="shaders\simple_frag.frag" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

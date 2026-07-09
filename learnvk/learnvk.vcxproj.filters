@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx</Extensions>
+    </Filter>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4B04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hh;hxx</Extensions>
+    </Filter>
+    <Filter Include="着色器">
+      <UniqueIdentifier>{A7C0E5F3-2E3B-4F8C-9D7E-1B3A5C8D9F01}</UniqueIdentifier>
+      <Extensions>vert;frag;spv;glsl</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="learnvk\main.cpp"><Filter>源文件</Filter></ClCompile>
+    <ClCompile Include="learnvk\first_app.cpp"><Filter>源文件</Filter></ClCompile>
+    <ClCompile Include="learnvk\lve_device.cpp"><Filter>源文件</Filter></ClCompile>
+    <ClCompile Include="learnvk\lve_pipeline.cpp"><Filter>源文件</Filter></ClCompile>
+    <ClCompile Include="learnvk\lve_swap_chain.cpp"><Filter>源文件</Filter></ClCompile>
+    <ClCompile Include="learnvk\lve_window.cpp"><Filter>源文件</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="learnvk\first_app.h"><Filter>头文件</Filter></ClInclude>
+    <ClInclude Include="learnvk\lve_device.hpp"><Filter>头文件</Filter></ClInclude>
+    <ClInclude Include="learnvk\lve_pipeline.hpp"><Filter>头文件</Filter></ClInclude>
+    <ClInclude Include="learnvk\lve_swap_chain.hpp"><Filter>头文件</Filter></ClInclude>
+    <ClInclude Include="learnvk\lve_window.hpp"><Filter>头文件</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\simple_vert.vert"><Filter>着色器</Filter></None>
+    <None Include="shaders\simple_frag.frag"><Filter>着色器</Filter></None>
+    <None Include="shaders\simple_vert.vert.spv"><Filter>着色器</Filter></None>
+    <None Include="shaders\simple_frag.frag.spv"><Filter>着色器</Filter></None>
+  </ItemGroup>
+</Project>

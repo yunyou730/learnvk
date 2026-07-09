@@ -2,3 +2,7 @@ learnvk/learnvk.xcodeproj/project.xcworkspace/xcuserdata
 learnvk/learnvk.xcodeproj/xcuserdata
 .DS_Store
 DerivedData/
+learnvk/.vs
+learnvk/learnvk.vcxproj.user
+learnvk/learnvk/x64
+learnvk/x64

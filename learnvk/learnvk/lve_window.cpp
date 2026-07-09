@@ -1,4 +1,5 @@
 #include "lve_window.hpp"
+#include <stdexcept>
 
 namespace lve
 {

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  本工程的本地属性表。
+  所有第三方库的路径都集中在这里,改一处生效一处,不需要设全局环境变量。
+  被 learnvk.vcxproj 自动 import。
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!--
+    GLFW 预编译包路径.
+    你解压到哪,就改这一行.
+    下面 GlfwInclude / GlfwLib 一般不用改,除非 GLFW 版本的 lib 子目录名不一样
+    (比如老版本可能是 lib-vc2019).
+  -->
+  <PropertyGroup>
+    <GlfwPath>D:\miao_code\learnvk\glfw-3.4.bin.WIN64</GlfwPath>
+    <GlfwInclude>$(GlfwPath)\include</GlfwInclude>
+    <GlfwLib>$(GlfwPath)\lib-vc2022</GlfwLib>
+  </PropertyGroup>
+
+  <!--
+    Vulkan SDK 路径.
+    优先用安装器自动设置的 VULKAN_SDK 环境变量,找不到时再走下面的兜底路径.
+    如果你装到了别的位置,改下面 VulkanSdkFallback 那一行.
+  -->
+  <PropertyGroup>
+    <VulkanSdkPath Condition="'$(VULKAN_SDK)' != ''">$(VULKAN_SDK)</VulkanSdkPath>
+    <VulkanSdkPath Condition="'$(VULKAN_SDK)' == ''">C:\VulkanSDK\1.4.335.0</VulkanSdkPath>
+    <VulkanInclude>$(VulkanSdkPath)\Include</VulkanInclude>
+    <VulkanLib>$(VulkanSdkPath)\Lib</VulkanLib>
+  </PropertyGroup>
+
+</Project>
