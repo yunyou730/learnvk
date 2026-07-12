@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0D13B2C92FFA187000BE4E10 /* simple_frag.frag.spv in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0D13B2C72FFA186300BE4E10 /* simple_frag.frag.spv */; };
 		0D13B2CA2FFA187300BE4E10 /* simple_vert.vert.spv in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0D13B2C82FFA186300BE4E10 /* simple_vert.vert.spv */; };
+		0D13B2E4300350FD00BE4E10 /* simple_frag_v2.frag.spv in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0D13B2E2300350F200BE4E10 /* simple_frag_v2.frag.spv */; };
+		0D13B2E5300350FD00BE4E10 /* simple_vert_v2.vert.spv in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0D13B2E3300350F200BE4E10 /* simple_vert_v2.vert.spv */; };
 		0DF2048F2FF9DD4400C9D1A4 /* libglfw.3.4.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DF2048D2FF9DCAC00C9D1A4 /* libglfw.3.4.dylib */; };
 /* End PBXBuildFile section */
 
@@ -16,11 +18,13 @@
 		0DF202D02FF9CCCF00C9D1A4 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 12;
-			dstPath = "";
+			dstPath = shaders;
 			dstSubfolderSpec = 16;
 			files = (
 				0D13B2C92FFA187000BE4E10 /* simple_frag.frag.spv in CopyFiles */,
 				0D13B2CA2FFA187300BE4E10 /* simple_vert.vert.spv in CopyFiles */,
+				0D13B2E4300350FD00BE4E10 /* simple_frag_v2.frag.spv in CopyFiles */,
+				0D13B2E5300350FD00BE4E10 /* simple_vert_v2.vert.spv in CopyFiles */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -31,6 +35,10 @@
 		0D13B2C12FFA12AE00BE4E10 /* simple_vert.vert */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; path = simple_vert.vert; sourceTree = "<group>"; };
 		0D13B2C72FFA186300BE4E10 /* simple_frag.frag.spv */ = {isa = PBXFileReference; lastKnownFileType = file; path = simple_frag.frag.spv; sourceTree = "<group>"; };
 		0D13B2C82FFA186300BE4E10 /* simple_vert.vert.spv */ = {isa = PBXFileReference; lastKnownFileType = file; path = simple_vert.vert.spv; sourceTree = "<group>"; };
+		0D13B2E030034FD700BE4E10 /* simple_frag_v2.frag */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; path = simple_frag_v2.frag; sourceTree = "<group>"; };
+		0D13B2E130034FD700BE4E10 /* simple_vert_v2.vert */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; path = simple_vert_v2.vert; sourceTree = "<group>"; };
+		0D13B2E2300350F200BE4E10 /* simple_frag_v2.frag.spv */ = {isa = PBXFileReference; lastKnownFileType = file; path = simple_frag_v2.frag.spv; sourceTree = "<group>"; };
+		0D13B2E3300350F200BE4E10 /* simple_vert_v2.vert.spv */ = {isa = PBXFileReference; lastKnownFileType = file; path = simple_vert_v2.vert.spv; sourceTree = "<group>"; };
 		0DF202D22FF9CCCF00C9D1A4 /* learnvk */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = learnvk; sourceTree = BUILT_PRODUCTS_DIR; };
 		0DF204832FF9DC5500C9D1A4 /* libglfw.3.4.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libglfw.3.4.dylib; path = ../../../../../../../opt/homebrew/lib/libglfw.3.4.dylib; sourceTree = "<group>"; };
 		0DF204852FF9DC7700C9D1A4 /* libvulkan.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libvulkan.1.dylib; path = ../../VulkanSDK1.4.35/macOS/lib/libvulkan.1.dylib; sourceTree = "<group>"; };
@@ -79,6 +87,10 @@
 				0D13B2C12FFA12AE00BE4E10 /* simple_vert.vert */,
 				0D13B2C72FFA186300BE4E10 /* simple_frag.frag.spv */,
 				0D13B2C82FFA186300BE4E10 /* simple_vert.vert.spv */,
+				0D13B2E030034FD700BE4E10 /* simple_frag_v2.frag */,
+				0D13B2E130034FD700BE4E10 /* simple_vert_v2.vert */,
+				0D13B2E2300350F200BE4E10 /* simple_frag_v2.frag.spv */,
+				0D13B2E3300350F200BE4E10 /* simple_vert_v2.vert.spv */,
 			);
 			path = shaders;
 			sourceTree = "<group>";

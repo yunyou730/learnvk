@@ -1,4 +1,4 @@
-#include "first_app.h"
+#include "first_app.hpp"
 #include <stdexcept>
 #include <array>
 
@@ -23,6 +23,7 @@ static std::filesystem::path getExecutableDir()
 
 FirstApp::FirstApp()
 {
+    loadModels();
     createPipelineLayout();
     createPipeline();
     createCommandBuffers();
@@ -32,6 +33,18 @@ FirstApp::~FirstApp()
 {
     vkDestroyPipelineLayout(_device.device(), _pipelineLayout, nullptr);
     
+}
+
+
+void FirstApp::loadModels()
+{
+    std::vector<LveModel::Vertex> vertices {
+        {{ 0.0f,-0.5f}},
+        {{ 0.5f, 0.5f}},
+        {{-0.5f, 0.5f}},
+    };
+    
+    _model = std::make_unique<LveModel>(_device,vertices);
 }
 
 void FirstApp::createPipelineLayout()
@@ -63,8 +76,10 @@ void FirstApp::createPipeline()
     auto fragPath = (shaderDir / "simple_frag.frag.spv").string();
 #else
     // Mac / Linux 保留原来的相对路径行为
-    std::string vertPath = "shaders/simple_vert.vert.spv";
-    std::string fragPath = "shaders/simple_frag.frag.spv";
+//    std::string vertPath = "shaders/simple_vert.vert.spv";
+//    std::string fragPath = "shaders/simple_frag.frag.spv";
+    std::string vertPath = "shaders/simple_vert_v2.vert.spv";
+    std::string fragPath = "shaders/simple_frag_v2.frag.spv";
 #endif
 
     _pipeline = std::make_unique<LvePipeline>(_device, vertPath, fragPath, pipelineConfig);
@@ -110,8 +125,10 @@ void FirstApp::createCommandBuffers()
         // 渲染指令
         vkCmdBeginRenderPass(_commandBuffers[i],&renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
         _pipeline->bind(_commandBuffers[i]);
+        _model->bind(_commandBuffers[i]);    //bind model 的 command buffer
+        _model->draw(_commandBuffers[i]);    //用 model 来绘制,而不是代码里写死的顶点数
 
-        vkCmdDraw(_commandBuffers[i], 3, 1, 0, 0);  // 真正的 drawcall. 3个顶点,1个索引,顶点从0开始,索引从0开始
+//        vkCmdDraw(_commandBuffers[i], 3, 1, 0, 0);   真正的 drawcall. 3个顶点,1个索引,顶点从0开始,索引从0开始
         
         // 完成 cmdbuffer 录入
         vkCmdEndRenderPass(_commandBuffers[i]);

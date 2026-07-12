@@ -4,9 +4,11 @@
 #include "lve_pipeline.hpp"
 #include "lve_device.hpp"
 #include "lve_swap_chain.hpp"
+#include "lve_model.hpp"
 
 #include <memory>
 #include <vector>
+
 
 namespace lve {
 class FirstApp
@@ -29,15 +31,19 @@ private:
     void createCommandBuffers();
     void drawFrame();
     
+    void loadModels();
+    
 private:
     LveWindow _window { WIDTH,HEIGHT,"Hello Vulkan!"};
     
     LveDevice _device {_window};
     LveSwapChain _swapChain {_device,_window.getExtent()};
     
+    
     std::unique_ptr<LvePipeline> _pipeline;
     VkPipelineLayout _pipelineLayout;
     std::vector<VkCommandBuffer> _commandBuffers;
+    
+    std::unique_ptr<LveModel> _model;
 };
 }
-

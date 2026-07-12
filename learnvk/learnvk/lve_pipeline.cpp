@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "lve_model.hpp"
+
 namespace lve
 {
 
@@ -69,12 +71,14 @@ void LvePipeline::createGraphicsPipeline(const std::string& vertPath,
     shaderStages[1].pSpecializationInfo = nullptr;
     
     // 设置管线的原始输入
+    auto bindingDecriptions = LveModel::Vertex::getBindingDescriptions();
+    auto attributeDescriptions = LveModel::Vertex::getAttributeDescriptions();
     VkPipelineVertexInputStateCreateInfo vertexInputInfo {};
     vertexInputInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
-    vertexInputInfo.vertexAttributeDescriptionCount = 0;    // 这样写,是因为 shader 里hardcode 了顶点位置,所以临时这样写 0
-    vertexInputInfo.vertexBindingDescriptionCount = 0;
-    vertexInputInfo.pVertexAttributeDescriptions = nullptr;
-    vertexInputInfo.pVertexBindingDescriptions = nullptr;
+    vertexInputInfo.vertexAttributeDescriptionCount = static_cast<uint32_t>(attributeDescriptions.size());
+    vertexInputInfo.vertexBindingDescriptionCount = static_cast<uint32_t>(bindingDecriptions.size());
+    vertexInputInfo.pVertexAttributeDescriptions = attributeDescriptions.data();
+    vertexInputInfo.pVertexBindingDescriptions = bindingDecriptions.data();
 
     // viewport & scissor
     VkPipelineViewportStateCreateInfo viewportInfo {};
